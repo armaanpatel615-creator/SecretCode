@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secret Code App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: center;
+        }
+        textarea, input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Secret Code Encoder & Decoder</h2>
+
+<textarea id="message" rows="4" placeholder="Enter your message"></textarea>
+
+<input type="number" id="key" placeholder="Secret Number Key" value="3">
+
+<button onclick="encode()">Encode</button>
+<button onclick="decode()">Decode</button>
+
+<h3>Result:</h3>
+<textarea id="result" rows="4" readonly></textarea>
+
+<script>
+function cipher(text, shift) {
+    let result = "";
+
+    for (let i = 0; i < text.length; i++) {
+        let char = text[i];
+
+        if (char.match(/[a-z]/i)) {
+            let code = text.charCodeAt(i);
+            let base = code >= 65 && code <= 90 ? 65 : 97;
+
+            char = String.fromCharCode(
+                ((code - base + shift + 26) % 26) + base
+            );
+        }
+
+        result += char;
+    }
+
+    return result;
+}
+
+function encode() {
+    const text = document.getElementById("message").value;
+    const key = parseInt(document.getElementById("key").value);
+    document.getElementById("result").value = cipher(text, key);
+}
+
+function decode() {
+    const text = document.getElementById("message").value;
+    const key = parseInt(document.getElementById("key").value);
+    document.getElementById("result").value = cipher(text, -key);
+}
+</script>
+
+</body>
+</html>
